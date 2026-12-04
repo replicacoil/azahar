@@ -554,7 +554,7 @@ bool retro_load_game(const struct retro_game_info* info) {
                 should_find_home_menu = true;
                 std::vector<u8> smdh_buffer;
                 auto game_loader = Loader::GetLoader(info->path);
-                if (game_loader && game_loader->ReadIcon(smdh_buffer) == Loader::ResultStatus::Success && Loader::IsValidSMDH(smdh_buffer)) {
+                if (game_loader && game_loader->ReadIcon(smdh_buffer, false) == Loader::ResultStatus::Success && Loader::IsValidSMDH(smdh_buffer)) {
                     Loader::SMDH smdh;
                     std::memcpy(&smdh, smdh_buffer.data(), sizeof(Loader::SMDH));
                     compatible_regions = smdh.region_lockout;
